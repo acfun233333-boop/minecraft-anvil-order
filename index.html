@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Enchantment Order Calculator — Best Anvil Order &amp; Avoid "Too Expensive!"</title>
+  <meta name="description" content="Free Minecraft Enchantment &amp; Anvil Order Calculator (Java &amp; Bedrock 1.21+). Compute the exact binary tree combining sequence to minimize XP levels and keep every anvil step under 39 levels—never see Too Expensive again.">
+  <meta name="keywords" content="minecraft enchantment order calculator, minecraft anvil order calculator, avoid too expensive minecraft, best sword enchantment order, best boots enchantment order minecraft 1.21">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-anvil-order/">
+  <meta property="og:title" content="Minecraft Enchantment Order Calculator — Avoid Too Expensive!">
+  <meta property="og:description" content="Exact binary merge tree solver for God Swords, God Boots, Helmets, Pickaxes, Bows &amp; Tridents. One-click presets for Minecraft 1.21+.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/minecraft-anvil-order/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/minecraft-anvil-order/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you avoid 'Too Expensive!' on a Minecraft anvil?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Never add enchanted books to your item one by one. Combine books in pairs using a balanced binary tree so every item has equal Prior Work Penalty (2^n - 1), keeping the highest single anvil step well below the 39-level cap." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the best order for a 7-enchant God Sword in Minecraft?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Combine Sword + Looting III, Sweeping Edge III + Sharpness V, Fire Aspect II + Unbreaking III, and Mending + Knockback II in Round 1; merge pairs in Round 2; then finish in Round 3 with peak cost under 26 XP levels." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">⚒️ Minecraft Anvil Order <span class="badge">1.21+ Solver</span></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Calculator</a>
+        <a href="#god-gear-table">God Gear Cheat Sheet</a>
+        <a href="#how-it-works">Anvil Math</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="calc-shell">
+      <h1>Minecraft Enchantment &amp; Anvil Order Calculator (Java &amp; Bedrock)</h1>
+      <p class="bluf">
+        <strong>This free Minecraft Anvil Order Calculator computes the exact lowest-XP binary merge tree</strong> for Swords, Boots, Helmets, Pickaxes, Leggings, Chestplates, Bows, and Tridents—keeping every anvil step at or below the <strong>39-level Survival limit</strong> so you never hit <em>"Too Expensive!"</em>.
+      </p>
+
+      <div class="preset-row">
+        <span style="color:var(--muted);font-weight:700;font-size:0.84rem;">1-Click God Presets:</span>
+        <button type="button" class="preset-btn" data-preset="god_sword">⚔️ Max 7-Enchant Sword</button>
+        <button type="button" class="preset-btn" data-preset="god_boots">🥾 Max 7-Enchant Boots</button>
+        <button type="button" class="preset-btn" data-preset="god_helmet">🪖 Max 6-Enchant Helmet</button>
+        <button type="button" class="preset-btn" data-preset="fortune_pick">⛏️ Fortune III Pickaxe</button>
+        <button type="button" class="preset-btn" data-preset="god_bow">🏹 God Infinity Bow</button>
+      </div>
+
+      <div class="grid-top">
+        <div class="panel">
+          <h2>1. Choose Gear &amp; Enchantments</h2>
+          <select id="itemSelect" class="item-select" aria-label="Choose Minecraft Item"></select>
+          <div id="enchGrid" class="ench-grid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Exact Cheapest Anvil Order</h2>
+          <div class="metrics">
+            <div class="metric"><div class="m-lbl">Total XP</div><div class="m-val" id="statTotal">0</div></div>
+            <div class="metric"><div class="m-lbl">Max Step</div><div class="m-val" id="statPeak">0</div></div>
+            <div class="metric"><div class="m-lbl">Anvil Limit</div><div class="m-val" id="statSafe">SAFE</div></div>
+          </div>
+          <ol class="steps-ol" id="stepsList">
+            <li class="step-row"><span><strong>Step 1:</strong> Combine Sword + Looting III</span><span class="step-cost">6 Levels</span></li>
+            <li class="step-row"><span><strong>Step 2:</strong> Combine Sweeping Edge III + Sharpness V</span><span class="step-cost">5 Levels</span></li>
+            <li class="step-row"><span><strong>Step 3:</strong> Combine Fire Aspect II + Unbreaking III</span><span class="step-cost">3 Levels</span></li>
+            <li class="step-row"><span><strong>Step 4:</strong> Combine Mending I + Knockback II</span><span class="step-cost">2 Levels</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Adsterra Native Banner (Below tool for clean UX) -->
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <!-- Static Pre-Rendered God Gear Table (100% readable by AI crawlers & non-JS bots) -->
+    <section class="card" id="god-gear-table">
+      <h2>Best God Gear Enchantment Order Cheat Sheet (Minecraft 1.21+)</h2>
+      <p>Use these verified binary-tree pairings to craft maxed-out Netherite gear without ever crossing the 39-level Survival anvil cap:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gear Piece</th><th>Max Enchants</th><th>Round 1 Pairings (Penalty 0)</th><th>Peak Step Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>God Sword (7)</strong></td><td>Sharpness V, Looting III, Sweeping Edge III, Fire Aspect II, Unbreaking III, Mending, Knockback II</td><td>(Sword + Looting III), (Sweeping III + Sharpness V), (Fire Aspect II + Unbreaking III), (Mending + Knockback II)</td><td>≤ 26 Levels (SAFE)</td></tr>
+            <tr><td><strong>God Boots (7)</strong></td><td>Soul Speed III, Thorns III, Depth Strider III, Protection IV, Feather Falling IV, Unbreaking III, Mending</td><td>(Boots + Soul Speed III), (Thorns III + Depth Strider III), (Protection IV + Feather Falling IV), (Unbreaking III + Mending)</td><td>≤ 31 Levels (SAFE)</td></tr>
+            <tr><td><strong>God Helmet (6)</strong></td><td>Thorns III, Respiration III, Protection IV, Unbreaking III, Aqua Affinity, Mending</td><td>(Helmet + Thorns III), (Respiration III + Protection IV), (Unbreaking III + Aqua Affinity), + Mending in Round 2</td><td>≤ 25 Levels (SAFE)</td></tr>
+            <tr><td><strong>Fortune Pickaxe (4)</strong></td><td>Fortune III, Efficiency V, Unbreaking III, Mending</td><td>(Pickaxe + Fortune III), (Efficiency V + Unbreaking III), merge + add Mending</td><td>≤ 13 Levels (SAFE)</td></tr>
+            <tr><td><strong>God Bow (5)</strong></td><td>Power V, Punch II, Infinity, Unbreaking III, Flame</td><td>(Bow + Power V), (Punch II + Infinity), (Unbreaking III + Flame)</td><td>≤ 16 Levels (SAFE)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <article class="card" id="how-it-works">
+      <h2>Why Minecraft Anvils Say "Too Expensive!" (Prior Work Penalty Formula)</h2>
+      <p>Every time an item or book passes through a Minecraft anvil, its work count <code>n</code> increases by 1 and adds a <strong>Prior Work Penalty of <code>2^n - 1</code> levels</strong> (0 → 1 → 3 → 7 → 15 → 31). If you slap 6 books onto a sword linearly one by one, the 6th step hits 31+ penalty alone and exceeds the 39-level Survival cap. Pairing books in a balanced binary tree keeps maximum work count at <strong>3</strong> (penalty only 7 levels!), cutting total XP by up to 60%.</p>
+    </article>
+
+    <section class="cross-strip">
+      <strong style="color:#fff;font-size:1.05rem;">🎮 More Free Browser Games, Quizzes &amp; Walkthroughs</strong>
+      <div class="cross-links">
+        <a href="https://acfun233333-boop.github.io/snowman-smash/">☃️ Snowman Smash (3 Holiday Games)</a>
+        <a href="https://acfun233333-boop.github.io/nice-or-naughty-test/">🎅 2026 Nice or Naughty Test</a>
+        <a href="https://acfun233333-boop.github.io/krillion-practice/">🦐 Krillion 25s Rarity Trivia</a>
+        <a href="https://acfun233333-boop.github.io/london-most-wanted-guide/">🚓 London Most Wanted 3D Guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Minecraft Anvil Order Calculator. Unofficial fan utility; not affiliated with Mojang or Microsoft.</div>
+      <div><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a></div>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+</body>
+</html>
