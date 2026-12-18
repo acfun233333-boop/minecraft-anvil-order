@@ -23,6 +23,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Minecraft Anvil & Enchantment Order Calculator (1.21+)","url":"https://acfun233333-boop.github.io/minecraft-anvil-order/","applicationCategory":"GameApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/acfun233333-boop/minecraft-anvil-order","https://acfun233333-boop.github.io/","https://x.com/acfun233333","https://www.youtube.com/channel/UCQsOxwZiutK7XZDZH1ahN2w"],"description":"Free Minecraft 1.21+ Java & Bedrock Anvil Order Solver supporting Swords, 1.21 Mace (Density V / Breach IV / Wind Burst III), Boots, Armor, Pickaxes, Axes, Bows, Tridents, Elytra, and Fishing Rods."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you avoid 'Too Expensive!' on a Minecraft anvil?","acceptedAnswer":{"@type":"Answer","text":"Never add enchanted books to your item one by one. Combine books in pairs using a balanced binary tree so every item has equal Prior Work Penalty (2^n - 1), keeping the highest single anvil step well below the 39-level cap."}},{"@type":"Question","name":"What is the best order for a 7-enchant God Sword in Minecraft?","acceptedAnswer":{"@type":"Answer","text":"Combine Sword + Looting III, Sweeping Edge III + Sharpness V, Fire Aspect II + Unbreaking III, and Mending + Knockback II in Round 1; merge pairs in Round 2; then finish in Round 3 with peak cost well below 39 XP levels."}},{"@type":"Question","name":"What is the best Mace enchantment order in Minecraft 1.21?","acceptedAnswer":{"@type":"Answer","text":"Pair Mace + Wind Burst III first, combine Density V + Fire Aspect II and Unbreaking III + Mending in a balanced tree (Density V and Breach IV are mutually exclusive)."}}]}]}</script>
+<style data-matrix-css="1">
+@media (max-width: 760px) {
+  .ad-banner-728 { max-width: 100% !important; overflow-x: auto !important; justify-content: flex-start !important; -webkit-overflow-scrolling: touch; }
+  .ad-banner-728 iframe { flex-shrink: 0; }
+}
+.matrix-family-card { margin: 22px auto 16px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.06); }
+.matrix-family-card h2 { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.35; }
+.matrix-family-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.matrix-family-links a { display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.08); color: inherit; transition: transform .15s ease, border-color .15s ease; }
+.matrix-family-links a:hover { transform: translateY(-1px); border-color: rgba(56,189,248,0.75); }
+</style>
 </head>
 <body>
   <header class="header">
@@ -142,12 +153,21 @@
         <a href="https://acfun233333-boop.github.io/minecraft-circle-generator/">⭕ Minecraft Pixel Circle &amp; 3D Dome Generator</a>
         <a href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">🟣 Minecraft 3D Nether Portal &amp; Ice Highway Calculator</a>
         <a href="https://acfun233333-boop.github.io/robux-tax-calculator/">💰 Robux 30% Tax &amp; 2026 DevEx Calculator</a>
-        <a href="https://acfun233333-boop.github.io/grow-a-garden-calculator/">🌱 Roblox Grow a Garden Mutation Calculator</a>
-        <a href="https://acfun233333-boop.github.io/the-forge-calculator/">🔥 Roblox The Forge Ore Calculator</a>
+        <a href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/">🌱 Roblox Grow a Garden Mutation Calculator</a>
+        <a href="https://acfun233333-boop.github.io/roblox-the-forge-calc/">🔥 Roblox The Forge Ore Calculator</a>
         <a href="https://acfun233333-boop.github.io/snowman-smash/">☃️ Snowman Smash (3 Holiday Games)</a>
         <a href="https://acfun233333-boop.github.io/nice-or-naughty-test/">🎅 2026 Nice or Naughty Test</a>
         <a href="https://acfun233333-boop.github.io/krillion-practice/">🦐 Krillion 25s Rarity Trivia</a>
         <a href="https://acfun233333-boop.github.io/london-most-wanted-guide/">🚓 London Most Wanted 3D Guide</a>
+      </div>
+    </section>
+      <section class="matrix-family-card" data-matrix-family="1" aria-label="Related Tools">
+      <h2>⛏️ More Free Minecraft Tools</h2>
+      <div class="matrix-family-links">
+        <a href="https://acfun233333-boop.github.io/minecraft-brewing-potion-guide/" data-matrix-link="1">🧪 Brewing & Potion Recipe Guide</a>
+        <a href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/" data-matrix-link="1">🔥 Nether Portal Coordinate Calc</a>
+        <a href="https://acfun233333-boop.github.io/minecraft-xp-calculator/" data-matrix-link="1">✨ Minecraft XP Level Calculator</a>
+        <a href="https://acfun233333-boop.github.io/minecraft-circle-generator/" data-matrix-link="1">⭕ Pixel Circle & Dome Generator</a>
       </div>
     </section>
   </main>
@@ -160,5 +180,52 @@
   </footer>
 
   <script src="calc.js"></script>
+<script data-matrix-ga="1">
+(function(){
+  if (window.__matrixGaBound) return;
+  window.__matrixGaBound = true;
+  var siteSlug = (location.pathname.split('/').filter(Boolean)[0]) || 'root';
+  var lastToolTs = 0;
+  function sendEvt(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, Object.assign({ site_slug: siteSlug }, params || {}));
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      if (a.hasAttribute('data-matrix-link') || (href.indexOf('acfun233333-boop.github.io/') !== -1 && href.indexOf('/' + siteSlug + '/') === -1)) {
+        var m = href.match(/github\.io\/([^\/?#]+)/);
+        sendEvt('matrix_cross_click', { target_site: m ? m[1] : href, link_text: (a.textContent || '').trim().slice(0, 60) });
+      }
+      return;
+    }
+    var btn = e.target && e.target.closest ? e.target.closest('button, [role="button"]') : null;
+    if (!btn) return;
+    var label = ((btn.id || '') + ' ' + (btn.textContent || '')).toLowerCase();
+    if (/download|share|copy|png|export|certificate|challenge|导出|下载|分享|复制|证书/.test(label)) {
+      sendEvt('share_or_download', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+    } else {
+      var now = Date.now();
+      if (now - lastToolTs > 4000) {
+        lastToolTs = now;
+        sendEvt('tool_use', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+      }
+    }
+  }, { passive: true });
+  document.addEventListener('change', function(e) {
+    var el = e.target;
+    if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+    var now = Date.now();
+    if (now - lastToolTs > 4000) {
+      lastToolTs = now;
+      sendEvt('tool_use', { action_label: (el.id || el.name || el.tagName).slice(0, 60) });
+    }
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
