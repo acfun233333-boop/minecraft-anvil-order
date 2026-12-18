@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイクラ 金床 エンチャント順番 計算機 1.21+（コストが高すぎます回避）</title>
+  <meta name="description" content="マインクラフト Java版・統合版 1.21+ 対応の無料金床エンチャント順番計算機。剣・メイス・ブーツ・防具の最強エンチャントを39レベル以下で合成し「コストが高すぎます！」を完全回避。">
+  <meta name="keywords" content="マイクラ 金床 順番 計算機, エンチャント 順番 マイクラ 1.21, コストが高すぎます 回避, マイクラ メイス エンチャント 順番, マイクラ ブーツ 最強 エンチャント">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-anvil-order/ja/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/minecraft-anvil-order/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/minecraft-anvil-order/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/minecraft-anvil-order/pt/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/minecraft-anvil-order/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/minecraft-anvil-order/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="マイクラ 金床 エンチャント順番 計算機 1.21+（コストが高すぎます回避）">
+  <meta property="og:description" content="剣・1.21メイス・ブーツ・ヘルメット・ツルハシの最小経験値合成ツリーを自動計算。Java版＆統合版対応・ログイン不要。">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/minecraft-anvil-order/ja/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/minecraft-anvil-order/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "マイクラ 金床 エンチャント順番 計算機 (1.21+)",
+        "inLanguage": "ja",
+        "url": "https://acfun233333-boop.github.io/minecraft-anvil-order/ja/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+        "description": "マインクラフト Java版・統合版 1.21+ の金床ペナルティ(2^n-1)を最小化する無料エンチャント合成順番計算機。メイス・ネザライト剣・ブーツ対応。"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "マイクラの金床で「コストが高すぎます！」を回避する方法は？",
+            "acceptedAnswer": { "@type": "Answer", "text": "本を1冊ずつ武器に付けると作業回数ペナルティ(2^n - 1)が急増し39レベル上限を超えます。アイテムと本を2つずつトーナメント式（二分木）で合成し、最もコストが高い本（ソウルスピードIIIや棘の鎧III、ウィンドバーストIII）を最初に装備へ付けることで最大ステップを39以下に抑えられます。" }
+          },
+          {
+            "@type": "Question",
+            "name": "1.21のメイスに密度Vと防具貫通IVは同時に付けられますか？",
+            "acceptedAnswer": { "@type": "Answer", "text": "いいえ。密度（Density）、防具貫通（Breach）、アンデッド特効は競合するため同時付与できません。ボス・落下攻撃特化は密度V、PvP向けは防具貫通IVを選び、ウィンドバーストIII・火属性II・耐久力III・修繕と組み合わせます。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">⚒️ マイクラ金床計算機 <span class="badge">JA · 1.21+</span></a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="../index.html">EN</a>
+        <a href="../es/index.html">ES</a>
+        <a href="../pt/index.html">PT</a>
+        <a href="index.html" class="active">日本語</a>
+        <a href="../best-mace-enchantment-order.html">メイス</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="calc-shell">
+      <h1>マイクラ 金床・エンチャント順番 計算機（Java版・統合版 1.21+）</h1>
+      <p class="bluf">
+        <strong>この無料マイクラ金床計算機は、ネザライト剣（7種）・1.21メイス（密度V＋ウィンドバーストIII）・最強ブーツ（7種）・ツルハシ・防具の最小経験値合成ツリーを自動計算し、全手順をサバイバル上限39レベル以下に抑えて「コストが高すぎます！」を完全に防ぎます。</strong>
+      </p>
+      <div class="preset-row">
+        <span style="color:var(--muted);font-weight:700;font-size:0.84rem;">ワンクリック最強プリセット:</span>
+        <button type="button" class="preset-btn" data-preset="god_sword">⚔️ 最強剣 (7種)</button>
+        <button type="button" class="preset-btn" data-preset="god_mace">🔨 1.21最強メイス</button>
+        <button type="button" class="preset-btn" data-preset="god_boots">🥾 最強ブーツ (7種)</button>
+        <button type="button" class="preset-btn" data-preset="god_helmet">🪖 最強ヘルメット</button>
+        <button type="button" class="preset-btn" data-preset="fortune_pick">⛏️ 幸運IIIツルハシ</button>
+        <button type="button" class="preset-btn" data-preset="god_bow">🏹 最強無限弓</button>
+      </div>
+      <div class="grid-top">
+        <div class="panel">
+          <h2>1. 装備とエンチャントを選択</h2>
+          <select id="itemSelect" class="item-select" aria-label="装備を選択"></select>
+          <div id="enchGrid" class="ench-grid"></div>
+        </div>
+        <div class="panel">
+          <h2>2. 最小経験値の合成順番</h2>
+          <div class="metrics">
+            <div class="metric"><div class="m-lbl">合計XP</div><div class="m-val" id="statTotal">0</div></div>
+            <div class="metric"><div class="m-lbl">最大ステップ</div><div class="m-val" id="statPeak">0</div></div>
+            <div class="metric"><div class="m-lbl">39上限判定</div><div class="m-val" id="statSafe">SAFE</div></div>
+          </div>
+          <ol class="steps-ol" id="stepsList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <section class="card">
+      <h2>マイクラ 1.21+ 最強装備エンチャント順番 早見表（ラウンド1）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>装備</th><th>ラウンド1の組み合わせ（ペナルティ0）</th><th>最大コスト</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1.21 最強メイス (5種)</strong></td><td>メイス＋ウィンドバーストIII、密度V＋火属性II、耐久力III＋修繕</td><td>≤ 15 レベル (安全)</td></tr>
+            <tr><td><strong>最強剣 (7種)</strong></td><td>剣＋ドロップ増加III、範囲ダメージ増加III＋ダメージ増加V、火属性II＋耐久力III、修繕＋ノックバックII</td><td>≤ 26 レベル (安全)</td></tr>
+            <tr><td><strong>最強ブーツ (7種)</strong></td><td>ブーツ＋ソウルスピードIII、棘の鎧III＋水中歩行III、ダメージ軽減IV＋落下軽減IV、耐久力III＋修繕</td><td>≤ 31 レベル (安全)</td></tr>
+            <tr><td><strong>最強レギンス (5種)</strong></td><td>レギンス＋スニーク速度上昇III、棘の鎧III＋ダメージ軽減IV、耐久力III＋修繕</td><td>≤ 22 レベル (安全)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cross-strip">
+      <strong style="color:#fff;">🎮 日本語対応の無料ゲーム計算機・ミニゲーム</strong>
+      <div class="cross-links">
+        <a href="https://acfun233333-boop.github.io/robux-tax-calculator/ja/">💰 ロバックス30%手数料＆DevEx円換算</a>
+        <a href="https://acfun233333-boop.github.io/grow-a-garden-calculator/ja/">🌱 ロブロックス Grow a Garden 計算機</a>
+        <a href="https://acfun233333-boop.github.io/the-forge-calculator/ja/">🔥 ロブロックス The Forge 鉱石計算機</a>
+        <a href="https://acfun233333-boop.github.io/snowman-smash/ja/">☃️ スノーマンスマッシュ（無料ゲーム）</a>
+        <a href="https://acfun233333-boop.github.io/nice-or-naughty-test/ja/">🎅 2026 いい子・悪い子診断</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Minecraft Anvil Order Calculator (JA). 非公式ファンツール（Mojang/Microsoftとは無関係）。</div>
+      <div><a href="../index.html">English</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></div>
+    </div>
+  </footer>
+  <script src="../calc.js"></script>
+</body>
+</html>

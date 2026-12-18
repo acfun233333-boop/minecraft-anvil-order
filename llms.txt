@@ -21,3 +21,4 @@
 - Best Elytra Enchantment Order in Minecraft 1.21+ (Save XP Levels): https://acfun233333-boop.github.io/minecraft-anvil-order/best-elytra-enchantment-order.html
 - Best Fishing Rod Enchantment Order (Luck of the Sea III + Lure III): https://acfun233333-boop.github.io/minecraft-anvil-order/best-fishing-rod-enchantment-order.html
 - Source Repository: https://github.com/acfun233333-boop/minecraft-anvil-order
+- Japanese Version (日本語): https://acfun233333-boop.github.io/minecraft-anvil-order/ja/
