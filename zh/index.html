@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的世界 1.21+ 铁砧附魔顺序计算器 — 告别「过于昂贵！」</title>
+  <meta name="description" content="免费我的世界（Minecraft）Java版/基岩版 1.21+ 铁砧最优附魔合成顺序计算器。二叉树算法自动计算下界合金剑、1.21重锤、满附魔靴子与防具的最低经验路径，全程≤39级绝不触发过于昂贵。">
+  <meta name="keywords" content="我的世界 铁砧附魔顺序计算器, minecraft 过于昂贵 怎么解决, 1.21 重锤 附魔顺序, 下界合金靴子 满附魔顺序, 铁砧惩罚公式">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-anvil-order/zh/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/minecraft-anvil-order/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/minecraft-anvil-order/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/minecraft-anvil-order/pt/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/minecraft-anvil-order/ja/">
+  <link rel="alternate" hreflang="zh-CN" href="https://acfun233333-boop.github.io/minecraft-anvil-order/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/minecraft-anvil-order/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="我的世界 1.21+ 铁砧附魔顺序计算器 — 告别「过于昂贵！」">
+  <meta property="og:description" content="一键计算下界合金剑、1.21重锤、7附魔靴子与全套防具的最低经验铁砧二叉树顺序，支持Java版与基岩版。">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/minecraft-anvil-order/zh/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/minecraft-anvil-order/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"我的世界 1.21+ 铁砧附魔顺序计算器","inLanguage":"zh-CN","url":"https://acfun233333-boop.github.io/minecraft-anvil-order/zh/","applicationCategory":"GameApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"sameAs":["https://github.com/acfun233333-boop/minecraft-anvil-order","https://acfun233333-boop.github.io/","https://x.com/acfun233333","https://www.youtube.com/channel/UCQsOxwZiutK7XZDZH1ahN2w"],"description":"免费我的世界 Java版与基岩版 1.21+ 铁砧最优二叉树附魔计算器，支持12种装备与重锤一键预设。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我的世界铁砧为什么会提示「过于昂贵！」？","acceptedAnswer":{"@type":"Answer","text":"生存模式铁砧单次合成上限为 39 级，而每次铁砧操作都会按 2^n - 1 翻倍叠加累积惩罚。如果把 6 本书一本本直接拍到装备上，第 6 步仅惩罚就会超过 39 级；改用两两配对的平衡二叉树，可把最大单步压到 31 级以内。"}},{"@type":"Question","name":"1.21 重锤（Mace）可以同时附魔致密 V 和破甲 IV 吗？","acceptedAnswer":{"@type":"Answer","text":"不行。致密（Density）、破甲（Breach）和亡灵杀手互斥：高空砸击秒怪选致密 V，PvP 穿甲选破甲 IV，再搭配风爆 III、火焰附加 II、耐久 III 与经验修补。"}}]}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">⚒️ 我的世界铁砧计算器 <span class="badge">中文 · 1.21+</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">EN</a>
+        <a href="../es/index.html">ES</a>
+        <a href="../pt/index.html">PT</a>
+        <a href="../ja/index.html">日本語</a>
+        <a href="index.html" class="active">中文</a>
+        <a href="../best-mace-enchantment-order.html">1.21重锤</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="calc-shell">
+      <h1>我的世界 1.21+ 铁砧附魔顺序计算器（Java版 / 基岩版）</h1>
+      <p class="bluf">
+        <strong>免费计算下界合金剑（7附魔）、1.21 重锤（致密 V + 风爆 III）、满附魔靴子（7附魔）、头盔、镐子、弓与三叉戟的最低经验二叉树合成路径——全程严格控制在 39 级以内，彻底告别「过于昂贵！」。</strong>
+      </p>
+      <div class="preset-row">
+        <span style="color:var(--muted);font-weight:700;font-size:0.84rem;">一键神装预设：</span>
+        <button type="button" class="preset-btn" data-preset="god_sword">⚔️ 满附魔神剑 (7种)</button>
+        <button type="button" class="preset-btn" data-preset="god_mace">🔨 1.21 毕业重锤</button>
+        <button type="button" class="preset-btn" data-preset="god_boots">🥾 满附魔靴子 (7种)</button>
+        <button type="button" class="preset-btn" data-preset="god_helmet">🪖 满附魔头盔 (6种)</button>
+        <button type="button" class="preset-btn" data-preset="fortune_pick">⛏️ 时运III钻石/合金镐</button>
+        <button type="button" class="preset-btn" data-preset="god_bow">🏹 毕业无限弓</button>
+      </div>
+      <div class="grid-top">
+        <div class="panel">
+          <h2>1. 选择装备与所需附魔</h2>
+          <select id="itemSelect" class="item-select" aria-label="选择装备"></select>
+          <div id="enchGrid" class="ench-grid"></div>
+        </div>
+        <div class="panel">
+          <h2>2. 最省经验铁砧合成步骤</h2>
+          <div class="metrics">
+            <div class="metric"><div class="m-lbl">总计经验</div><div class="m-val" id="statTotal">0 级</div></div>
+            <div class="metric"><div class="m-lbl">最高单步</div><div class="m-val" id="statPeak">0 级</div></div>
+            <div class="metric"><div class="m-lbl">39级上限检查</div><div class="m-val" id="statSafe">安全 (≤39级)</div></div>
+          </div>
+          <ol class="steps-ol" id="stepsList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <section class="card">
+      <h2>我的世界 1.21+ 毕业神装首轮配对速查表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>装备类型</th><th>第一轮配对（累积惩罚 = 0）</th><th>最高单步消耗</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1.21 毕业重锤 (5附魔)</strong></td><td>重锤 + 风爆 III、致密 V + 火焰附加 II、耐久 III + 经验修补</td><td>≤ 15 级（安全）</td></tr>
+            <tr><td><strong>满附魔神剑 (7附魔)</strong></td><td>剑 + 抢夺 III、横扫之刃 III + 锋利 V、火焰附加 II + 耐久 III、经验修补 + 击退 II</td><td>≤ 26 级（安全）</td></tr>
+            <tr><td><strong>满附魔靴子 (7附魔)</strong></td><td>靴子 + 灵魂疾行 III、荆棘 III + 深海探索者 III、保护 IV + 摔落保护 IV、耐久 III + 经验修补</td><td>≤ 31 级（安全）</td></tr>
+            <tr><td><strong>满附魔护腿 (5附魔)</strong></td><td>护腿 + 迅捷潜行 III、荆棘 III + 保护 IV、耐久 III + 经验修补</td><td>≤ 22 级（安全）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cross-strip">
+      <strong style="color:#fff;">🎮 更多中文版免费游戏计算器与网页小游戏</strong>
+      <div class="cross-links">
+        <a href="https://acfun233333-boop.github.io/minecraft-xp-calculator/zh/">🟢 我的世界 1.21+ 经验值与修补计算器</a>
+        <a href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/zh/">🟣 我的世界 3D 下界传送门坐标计算器</a>
+        <a href="https://acfun233333-boop.github.io/minecraft-circle-generator/zh/">⭕ 我的世界像素圆与 3D 穹顶生成器</a>
+        <a href="https://acfun233333-boop.github.io/robux-tax-calculator/zh/">💰 Robux 30% 税率与 2026 DevEx 计算器</a>
+        <a href="https://acfun233333-boop.github.io/grow-a-garden-calculator/zh/">🌱 Roblox 种植花园变异价值计算器</a>
+        <a href="https://acfun233333-boop.github.io/the-forge-calculator/zh/">🔥 Roblox The Forge 矿石配方计算器</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 我的世界铁砧附魔顺序计算器。独立玩家工具，与 Mojang / Microsoft 无关。</div>
+      <div><a href="../index.html">EN</a> · <a href="../ja/index.html">日本語</a> · <a href="index.html">中文</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></div>
+    </div>
+  </footer>
+  <script src="../calc.js"></script>
+</body>
+</html>

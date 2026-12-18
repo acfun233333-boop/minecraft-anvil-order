@@ -69,6 +69,25 @@
     god_rod: { item: 'fishing_rod', pick: { luck_of_the_sea: 3, lure: 3, unbreaking: 3, mending: 1 } }
   };
 
+  const IS_ZH = /^zh/i.test(document.documentElement.lang || '');
+  const ENCH_ZH = {
+    mending:'经验修补', unbreaking:'耐久', sharpness:'锋利', smite:'亡灵杀手', looting:'抢夺',
+    fire_aspect:'火焰附加', knockback:'击退', sweeping:'横扫之刃', efficiency:'效率', fortune:'时运',
+    silk_touch:'精准采集', protection:'保护', respiration:'水下呼吸', aqua_affinity:'水下速掘',
+    thorns:'荆棘', feather_falling:'摔落保护', depth_strider:'深海探索者', frost_walker:'冰霜行者',
+    soul_speed:'灵魂疾行', swift_sneak:'迅捷潜行', power:'力量', punch:'冲击', flame:'火矢',
+    infinity:'无限', loyalty:'忠诚', channeling:'引雷', impaling:'穿刺', riptide:'激流',
+    density:'致密', breach:'破甲', wind_burst:'风爆', luck_of_the_sea:'海之眷顾', lure:'饵钓'
+  };
+  const ITEM_ZH = {
+    sword:'⚔️ 下界合金 / 钻石剑', mace:'🔨 1.21 重锤（试炼密室）', boots:'🥾 下界合金 / 钻石靴子',
+    helmet:'🪖 下界合金 / 钻石头盔', chestplate:'🛡️ 下界合金 / 钻石胸甲', leggings:'👖 下界合金 / 钻石护腿',
+    pickaxe:'⛏️ 下界合金 / 钻石镐', axe:'🪓 下界合金 / 钻石斧', bow:'🏹 满附魔弓',
+    trident:'🔱 三叉戟', elytra:'🪽 鞘翅', fishing_rod:'🎣 钓鱼竿'
+  };
+  const enchName = (k) => (IS_ZH && ENCH_ZH[k]) ? ENCH_ZH[k] : ENCHANTS[k].name;
+  const itemLabel = (k) => (IS_ZH && ITEM_ZH[k]) ? ITEM_ZH[k] : ITEMS[k].label;
+
   const elItem = document.getElementById('itemSelect');
   const elEnchGrid = document.getElementById('enchGrid');
   const elSteps = document.getElementById('stepsList');
@@ -88,7 +107,7 @@
     Object.keys(chosen).forEach(k => {
       const lvl = chosen[k];
       const e = ENCHANTS[k];
-      leaves.push({ label: `${e.name} ${toRoman(lvl)}`, val: e.mult * lvl, work: 0, isItem: false });
+      leaves.push({ label: `${enchName(k)} ${toRoman(lvl)}`, val: e.mult * lvl, work: 0, isItem: false });
     });
 
     if (leaves.length <= 1) return { steps: [], total: 0, peak: 0 };
@@ -125,7 +144,7 @@
         const mergedName = left.isItem ? `${left.label} (+${right.label})` : `[${left.label} + ${right.label}]`;
         steps.push({ left: left.label, right: right.label, cost: stepCost, result: mergedName });
         next.push({
-          label: left.isItem ? left.label : `Book(${steps.length})`,
+          label: left.isItem ? left.label : (IS_ZH ? `合成书(${steps.length})` : `Book(${steps.length})`),
           val: left.val + right.val,
           work: newWork,
           isItem: left.isItem
@@ -153,7 +172,7 @@
         opts += `<option value="${lvl}" ${(selected[k] || e.max) === lvl ? 'selected' : ''}>${toRoman(lvl)}</option>`;
       }
       div.innerHTML = `
-        <label><input type="checkbox" ${on ? 'checked' : ''} data-k="${k}"> ${e.name}</label>
+        <label><input type="checkbox" ${on ? 'checked' : ''} data-k="${k}"> ${enchName(k)}</label>
         ${e.max > 1 ? `<select data-k="${k}">${opts}</select>` : `<span style="color:var(--gold);font-weight:800;">I</span>`}
       `;
       div.querySelector('input').addEventListener('change', (ev) => {
@@ -183,21 +202,21 @@
   }
 
   function renderPlan() {
-    const res = solveOptimal(ITEMS[currentItem].label, selected);
-    elTotal.textContent = `${res.total} Lvls`;
-    elPeak.textContent = `${res.peak} Lvls`;
+    const res = solveOptimal(itemLabel(currentItem), selected);
+    elTotal.textContent = IS_ZH ? `${res.total} 级` : `${res.total} Lvls`;
+    elPeak.textContent = IS_ZH ? `${res.peak} 级` : `${res.peak} Lvls`;
     elPeak.className = 'm-val' + (res.peak > 39 ? ' warn' : '');
-    elSafe.textContent = res.peak <= 39 ? 'SAFE (≤39)' : 'TOO EXPENSIVE!';
+    elSafe.textContent = res.peak <= 39 ? (IS_ZH ? '安全 (≤39级)' : 'SAFE (≤39)') : (IS_ZH ? '过于昂贵！' : 'TOO EXPENSIVE!');
     elSafe.className = 'm-val' + (res.peak > 39 ? ' warn' : '');
 
     if (!res.steps.length) {
-      elSteps.innerHTML = '<li class="step-row"><span>Select at least 1 enchantment on the left to compute the cheapest anvil order.</span></li>';
+      elSteps.innerHTML = `<li class="step-row"><span>${IS_ZH ? '请在左侧至少勾选 1 个附魔，立即计算最低经验合成顺序。' : 'Select at least 1 enchantment on the left to compute the cheapest anvil order.'}</span></li>`;
       return;
     }
     elSteps.innerHTML = res.steps.map((st, idx) => `
       <li class="step-row">
-        <span><strong>Step ${idx + 1}:</strong> Combine <strong>${st.left}</strong> + <strong>${st.right}</strong></span>
-        <span class="step-cost">${st.cost} Levels</span>
+        <span><strong>${IS_ZH ? `第 ${idx + 1} 步：` : `Step ${idx + 1}:`}</strong> ${IS_ZH ? '合成' : 'Combine'} <strong>${st.left}</strong> + <strong>${st.right}</strong></span>
+        <span class="step-cost">${st.cost} ${IS_ZH ? "级" : "Levels"}</span>
       </li>
     `).join('');
   }
@@ -205,7 +224,7 @@
   // Init item dropdown
   Object.keys(ITEMS).forEach(k => {
     const o = document.createElement('option');
-    o.value = k; o.textContent = ITEMS[k].label;
+    o.value = k; o.textContent = itemLabel(k);
     elItem.appendChild(o);
   });
   elItem.value = currentItem;
