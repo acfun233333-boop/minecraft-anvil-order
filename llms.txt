@@ -1,0 +1,23 @@
+# Minecraft Anvil & Enchantment Order Calculator (Java & Bedrock 1.21+)
+> Free interactive binary-merge-tree anvil order solver that minimizes total XP and keeps peak single-step anvil costs at or below the 39-level Survival limit so players never hit "Too Expensive!".
+
+## Core Formula
+- Prior Work Penalty = 2^n - 1 (0, 1, 3, 7, 15, 31) where n is the item's anvil work count.
+- Pairing books in a balanced binary tournament tree keeps max work count at ceil(log2(N)) and places the highest-multiplier book directly onto the base item in Round 1.
+- Supports 12 gear types including Minecraft 1.21 Trial Chambers Mace (Density V, Breach IV, Wind Burst III), Swords, Boots, Helmets, Chestplates, Leggings (Swift Sneak III), Pickaxes, Axes, Bows, Tridents, Elytra, and Fishing Rods.
+
+## Canonical URLs
+- Interactive Solver: https://acfun233333-boop.github.io/minecraft-anvil-order/
+- Best Netherite & Diamond Sword Enchantment Order (Minecraft 1.21+): https://acfun233333-boop.github.io/minecraft-anvil-order/best-sword-enchantment-order.html
+- Best Mace Enchantment Order in Minecraft 1.21+ (Density V vs Breach IV): https://acfun233333-boop.github.io/minecraft-anvil-order/best-mace-enchantment-order.html
+- Best Netherite & Diamond Boots Enchantment Order (Minecraft 1.21+): https://acfun233333-boop.github.io/minecraft-anvil-order/best-boots-enchantment-order.html
+- Best Netherite & Diamond Helmet Enchantment Order (Minecraft 1.21+): https://acfun233333-boop.github.io/minecraft-anvil-order/best-helmet-enchantment-order.html
+- Best Netherite & Diamond Chestplate Enchantment Order (Minecraft 1.21+): https://acfun233333-boop.github.io/minecraft-anvil-order/best-chestplate-enchantment-order.html
+- Best Netherite & Diamond Leggings Enchantment Order (Swift Sneak III): https://acfun233333-boop.github.io/minecraft-anvil-order/best-leggings-enchantment-order.html
+- Best Pickaxe Enchantment Order — Fortune III vs Silk Touch (Minecraft 1.21+): https://acfun233333-boop.github.io/minecraft-anvil-order/best-pickaxe-enchantment-order.html
+- Best Netherite & Diamond Axe Enchantment Order (PvP & Utility 1.21+): https://acfun233333-boop.github.io/minecraft-anvil-order/best-axe-enchantment-order.html
+- Best Bow Enchantment Order — Infinity vs Mending (Minecraft 1.21+): https://acfun233333-boop.github.io/minecraft-anvil-order/best-bow-enchantment-order.html
+- Best Trident Enchantment Order — Riptide vs Loyalty + Channeling: https://acfun233333-boop.github.io/minecraft-anvil-order/best-trident-enchantment-order.html
+- Best Elytra Enchantment Order in Minecraft 1.21+ (Save XP Levels): https://acfun233333-boop.github.io/minecraft-anvil-order/best-elytra-enchantment-order.html
+- Best Fishing Rod Enchantment Order (Luck of the Sea III + Lure III): https://acfun233333-boop.github.io/minecraft-anvil-order/best-fishing-rod-enchantment-order.html
+- Source Repository: https://github.com/acfun233333-boop/minecraft-anvil-order

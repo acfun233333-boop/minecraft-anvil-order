@@ -30,26 +30,43 @@
     loyalty: { name: 'Loyalty', max: 3, mult: 1, conflict: 'trid' },
     channeling: { name: 'Channeling', max: 1, mult: 4, conflict: 'trid' },
     impaling: { name: 'Impaling', max: 5, mult: 2 },
-    riptide: { name: 'Riptide', max: 3, mult: 2, conflict: 'trid' }
+    riptide: { name: 'Riptide', max: 3, mult: 2, conflict: 'trid' },
+    density: { name: 'Density', max: 5, mult: 1, conflict: 'dmg' },
+    breach: { name: 'Breach', max: 4, mult: 2, conflict: 'dmg' },
+    wind_burst: { name: 'Wind Burst', max: 3, mult: 2 },
+    luck_of_the_sea: { name: 'Luck of the Sea', max: 3, mult: 2 },
+    lure: { name: 'Lure', max: 3, mult: 2 }
   };
 
   const ITEMS = {
     sword: { label: '⚔️ Netherite / Diamond Sword', list: ['sharpness','smite','looting','unbreaking','mending','fire_aspect','sweeping','knockback'] },
+    mace: { label: '🔨 Mace (1.21 Trial Chambers)', list: ['density','breach','smite','wind_burst','fire_aspect','unbreaking','mending'] },
     boots: { label: '🥾 Netherite / Diamond Boots', list: ['protection','feather_falling','depth_strider','frost_walker','soul_speed','thorns','unbreaking','mending'] },
     helmet: { label: '🪖 Netherite / Diamond Helmet', list: ['protection','respiration','aqua_affinity','thorns','unbreaking','mending'] },
-    pickaxe: { label: '⛏️ Netherite / Diamond Pickaxe', list: ['efficiency','fortune','silk_touch','unbreaking','mending'] },
-    leggings: { label: '👖 Netherite / Diamond Leggings', list: ['protection','swift_sneak','thorns','unbreaking','mending'] },
     chestplate: { label: '🛡️ Netherite / Diamond Chestplate', list: ['protection','thorns','unbreaking','mending'] },
+    leggings: { label: '👖 Netherite / Diamond Leggings', list: ['protection','swift_sneak','thorns','unbreaking','mending'] },
+    pickaxe: { label: '⛏️ Netherite / Diamond Pickaxe', list: ['efficiency','fortune','silk_touch','unbreaking','mending'] },
+    axe: { label: '🪓 Netherite / Diamond Axe', list: ['efficiency','sharpness','smite','fortune','silk_touch','unbreaking','mending'] },
     bow: { label: '🏹 Max Enchanted Bow', list: ['power','punch','flame','unbreaking','infinity','mending'] },
-    trident: { label: '🔱 Trident', list: ['impaling','loyalty','channeling','riptide','unbreaking','mending'] }
+    trident: { label: '🔱 Trident', list: ['impaling','loyalty','channeling','riptide','unbreaking','mending'] },
+    elytra: { label: '🪽 Elytra', list: ['unbreaking','mending'] },
+    fishing_rod: { label: '🎣 Fishing Rod', list: ['luck_of_the_sea','lure','unbreaking','mending'] }
   };
 
   const PRESETS = {
     god_sword: { item: 'sword', pick: { sharpness: 5, looting: 3, unbreaking: 3, mending: 1, fire_aspect: 2, sweeping: 3, knockback: 2 } },
+    god_mace: { item: 'mace', pick: { density: 5, wind_burst: 3, fire_aspect: 2, unbreaking: 3, mending: 1 } },
+    breach_mace: { item: 'mace', pick: { breach: 4, wind_burst: 3, fire_aspect: 2, unbreaking: 3, mending: 1 } },
     god_boots: { item: 'boots', pick: { protection: 4, feather_falling: 4, depth_strider: 3, soul_speed: 3, thorns: 3, unbreaking: 3, mending: 1 } },
     god_helmet: { item: 'helmet', pick: { protection: 4, respiration: 3, aqua_affinity: 1, thorns: 3, unbreaking: 3, mending: 1 } },
+    god_chestplate: { item: 'chestplate', pick: { protection: 4, thorns: 3, unbreaking: 3, mending: 1 } },
+    god_leggings: { item: 'leggings', pick: { protection: 4, swift_sneak: 3, thorns: 3, unbreaking: 3, mending: 1 } },
     fortune_pick: { item: 'pickaxe', pick: { efficiency: 5, fortune: 3, unbreaking: 3, mending: 1 } },
-    god_bow: { item: 'bow', pick: { power: 5, punch: 2, flame: 1, unbreaking: 3, infinity: 1 } }
+    god_axe: { item: 'axe', pick: { efficiency: 5, sharpness: 5, silk_touch: 1, unbreaking: 3, mending: 1 } },
+    god_bow: { item: 'bow', pick: { power: 5, punch: 2, flame: 1, unbreaking: 3, infinity: 1 } },
+    god_trident: { item: 'trident', pick: { impaling: 5, loyalty: 3, channeling: 1, unbreaking: 3, mending: 1 } },
+    god_elytra: { item: 'elytra', pick: { unbreaking: 3, mending: 1 } },
+    god_rod: { item: 'fishing_rod', pick: { luck_of_the_sea: 3, lure: 3, unbreaking: 3, mending: 1 } }
   };
 
   const elItem = document.getElementById('itemSelect');
@@ -210,6 +227,22 @@
       renderPlan();
     });
   });
+
+  // Support deep links (?preset=god_mace or ?item=mace) from long-tail SEO guides
+  (function applyUrlParams() {
+    const q = new URLSearchParams(location.search);
+    const pKey = q.get('preset');
+    const iKey = q.get('item');
+    if (pKey && PRESETS[pKey]) {
+      currentItem = PRESETS[pKey].item;
+      selected = Object.assign({}, PRESETS[pKey].pick);
+    } else if (iKey && ITEMS[iKey]) {
+      currentItem = iKey;
+      const matched = Object.values(PRESETS).find(p => p.item === iKey);
+      selected = matched ? Object.assign({}, matched.pick) : {};
+    }
+    elItem.value = currentItem;
+  })();
 
   renderEnchants();
   renderPlan();

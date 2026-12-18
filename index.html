@@ -17,24 +17,7 @@
   <meta property="og:image" content="https://acfun233333-boop.github.io/minecraft-anvil-order/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do you avoid 'Too Expensive!' on a Minecraft anvil?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Never add enchanted books to your item one by one. Combine books in pairs using a balanced binary tree so every item has equal Prior Work Penalty (2^n - 1), keeping the highest single anvil step well below the 39-level cap." }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the best order for a 7-enchant God Sword in Minecraft?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Combine Sword + Looting III, Sweeping Edge III + Sharpness V, Fire Aspect II + Unbreaking III, and Mending + Knockback II in Round 1; merge pairs in Round 2; then finish in Round 3 with peak cost under 26 XP levels." }
-      }
-    ]
-  }
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Minecraft Anvil & Enchantment Order Calculator (1.21+)","url":"https://acfun233333-boop.github.io/minecraft-anvil-order/","applicationCategory":"GameApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/acfun233333-boop/minecraft-anvil-order","https://acfun233333-boop.github.io/"],"description":"Free Minecraft 1.21+ Java & Bedrock Anvil Order Solver supporting Swords, 1.21 Mace (Density V / Breach IV / Wind Burst III), Boots, Armor, Pickaxes, Axes, Bows, Tridents, Elytra, and Fishing Rods."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you avoid 'Too Expensive!' on a Minecraft anvil?","acceptedAnswer":{"@type":"Answer","text":"Never add enchanted books to your item one by one. Combine books in pairs using a balanced binary tree so every item has equal Prior Work Penalty (2^n - 1), keeping the highest single anvil step well below the 39-level cap."}},{"@type":"Question","name":"What is the best order for a 7-enchant God Sword in Minecraft?","acceptedAnswer":{"@type":"Answer","text":"Combine Sword + Looting III, Sweeping Edge III + Sharpness V, Fire Aspect II + Unbreaking III, and Mending + Knockback II in Round 1; merge pairs in Round 2; then finish in Round 3 with peak cost well below 39 XP levels."}},{"@type":"Question","name":"What is the best Mace enchantment order in Minecraft 1.21?","acceptedAnswer":{"@type":"Answer","text":"Pair Mace + Wind Burst III first, combine Density V + Fire Aspect II and Unbreaking III + Mending in a balanced tree (Density V and Breach IV are mutually exclusive)."}}]}]}</script>
 </head>
 <body>
   <header class="header">
@@ -59,6 +42,7 @@
       <div class="preset-row">
         <span style="color:var(--muted);font-weight:700;font-size:0.84rem;">1-Click God Presets:</span>
         <button type="button" class="preset-btn" data-preset="god_sword">⚔️ Max 7-Enchant Sword</button>
+        <button type="button" class="preset-btn" data-preset="god_mace">🔨 1.21 God Mace</button>
         <button type="button" class="preset-btn" data-preset="god_boots">🥾 Max 7-Enchant Boots</button>
         <button type="button" class="preset-btn" data-preset="god_helmet">🪖 Max 6-Enchant Helmet</button>
         <button type="button" class="preset-btn" data-preset="fortune_pick">⛏️ Fortune III Pickaxe</button>
@@ -105,6 +89,7 @@
             <tr><th>Gear Piece</th><th>Max Enchants</th><th>Round 1 Pairings (Penalty 0)</th><th>Peak Step Cost</th></tr>
           </thead>
           <tbody>
+            <tr><td><strong>1.21 God Mace (5)</strong></td><td>Density V, Wind Burst III, Fire Aspect II, Unbreaking III, Mending</td><td>(Mace + Wind Burst III), (Density V + Fire Aspect II), (Unbreaking III + Mending)</td><td>≤ 11 Levels (SAFE)</td></tr>
             <tr><td><strong>God Sword (7)</strong></td><td>Sharpness V, Looting III, Sweeping Edge III, Fire Aspect II, Unbreaking III, Mending, Knockback II</td><td>(Sword + Looting III), (Sweeping III + Sharpness V), (Fire Aspect II + Unbreaking III), (Mending + Knockback II)</td><td>≤ 26 Levels (SAFE)</td></tr>
             <tr><td><strong>God Boots (7)</strong></td><td>Soul Speed III, Thorns III, Depth Strider III, Protection IV, Feather Falling IV, Unbreaking III, Mending</td><td>(Boots + Soul Speed III), (Thorns III + Depth Strider III), (Protection IV + Feather Falling IV), (Unbreaking III + Mending)</td><td>≤ 31 Levels (SAFE)</td></tr>
             <tr><td><strong>God Helmet (6)</strong></td><td>Thorns III, Respiration III, Protection IV, Unbreaking III, Aqua Affinity, Mending</td><td>(Helmet + Thorns III), (Respiration III + Protection IV), (Unbreaking III + Aqua Affinity), + Mending in Round 2</td><td>≤ 25 Levels (SAFE)</td></tr>
@@ -120,9 +105,17 @@
       <p>Every time an item or book passes through a Minecraft anvil, its work count <code>n</code> increases by 1 and adds a <strong>Prior Work Penalty of <code>2^n - 1</code> levels</strong> (0 → 1 → 3 → 7 → 15 → 31). If you slap 6 books onto a sword linearly one by one, the 6th step hits 31+ penalty alone and exceeds the 39-level Survival cap. Pairing books in a balanced binary tree keeps maximum work count at <strong>3</strong> (penalty only 7 levels!), cutting total XP by up to 60%.</p>
     </article>
 
+    <section class="card" id="changelog">
+      <h2>Recent Updates &amp; Changelog</h2>
+      <ul style="padding-left:20px;color:var(--muted);line-height:1.8;">
+        <li><strong>2026-12-18 (v1.2):</strong> Added Minecraft 1.21 Trial Chambers <strong>Mace</strong> (Density V, Breach IV, Wind Burst III), Axe, Elytra &amp; Fishing Rod solver presets + 6 new dedicated gear order guides (12 total) + deep-link URL presets.</li>
+        <li><strong>2026-12-17 (v1.0):</strong> Launched Java &amp; Bedrock 1.21+ binary merge tree solver with 1-click God Gear presets.</li>
+      </ul>
+    </section>
+
     <section class="cross-strip">
-      <strong style="color:#fff;font-size:1.05rem;">📖 Step-by-Step God Gear Enchantment Guides (Minecraft 1.21+)</strong>
-      <div class="cross-links"><a href="best-sword-enchantment-order.html">⚒️ Best Netherite & Diamond Sword Enchantment Order</a><a href="best-boots-enchantment-order.html">⚒️ Best Netherite & Diamond Boots Enchantment Order</a><a href="best-pickaxe-enchantment-order.html">⚒️ Best Pickaxe Enchantment Order — Fortune III & Silk Touch</a><a href="best-helmet-enchantment-order.html">⚒️ Best Netherite & Diamond Helmet Enchantment Order</a><a href="best-bow-enchantment-order.html">⚒️ Best Bow Enchantment Order — Infinity vs Mending</a><a href="best-trident-enchantment-order.html">⚒️ Best Trident Enchantment Order — Riptide vs Loyalty + Channeling</a></div>
+      <strong style="color:#fff;font-size:1.05rem;">📖 All 12 Step-by-Step God Gear Enchantment Guides (Minecraft 1.21+)</strong>
+      <div class="cross-links"><a href="best-sword-enchantment-order.html">⚒️ Best Sword Enchantment Order (7 Max)</a><a href="best-mace-enchantment-order.html">🔨 Best 1.21 Mace Enchantment Order (Density & Wind Burst)</a><a href="best-boots-enchantment-order.html">🥾 Best Boots Enchantment Order (7 Max)</a><a href="best-helmet-enchantment-order.html">🪖 Best Helmet Enchantment Order (6 Max)</a><a href="best-chestplate-enchantment-order.html">🛡️ Best Chestplate Enchantment Order (Protection IV + Thorns)</a><a href="best-leggings-enchantment-order.html">👖 Best Leggings Enchantment Order (Swift Sneak III)</a><a href="best-pickaxe-enchantment-order.html">⛏️ Best Pickaxe Enchantment Order (Fortune III & Silk Touch)</a><a href="best-axe-enchantment-order.html">🪓 Best Axe Enchantment Order (PvP & Woodcutting)</a><a href="best-bow-enchantment-order.html">🏹 Best Bow Enchantment Order (Infinity vs Mending)</a><a href="best-trident-enchantment-order.html">🔱 Best Trident Enchantment Order (Loyalty + Channeling vs Riptide)</a><a href="best-elytra-enchantment-order.html">🪽 Best Elytra Enchantment Order (Unbreaking III + Mending)</a><a href="best-fishing-rod-enchantment-order.html">🎣 Best Fishing Rod Enchantment Order (Luck of the Sea III + Lure III)</a></div>
     </section>
 
     <section class="cross-strip">
